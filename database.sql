@@ -12,4 +12,4 @@ CREATE TABLE Users (
 
 -- Insert an initial admin user (password: admin123)
 INSERT INTO Users (email, password, isAdmin) 
-VALUES ('admin@example.com', '$2a$10$rOzZTOb6s7Y1wLxZ7Yq.2uY1JkZ1cJZ1cJZ1cJZ1cJZ1cJZ1cJZ1cJ', TRUE);
+VALUES ('admin@example.com', '', TRUE);d

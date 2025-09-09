@@ -1,4 +1,6 @@
-const { Sequelize } = require('sequelize');
+// filepath: c:\Users\HP\OneDrive\Bureau\usermanagerapi\backend\config\database.js
+const { Sequelize } = require("sequelize");
+require("dotenv").config();
 
 const sequelize = new Sequelize(
   process.env.DB_NAME,
@@ -6,8 +8,9 @@ const sequelize = new Sequelize(
   process.env.DB_PASSWORD,
   {
     host: process.env.DB_HOST,
-    dialect: 'mysql',
-    logging: false
+    port: process.env.DB_PORT,
+    dialect: "mysql",
+    logging: false,
   }
 );
 

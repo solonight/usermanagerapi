@@ -15,8 +15,13 @@ exports.register = async (req, res) => {
       return res.status(400).json({ message: "User already exists" });
     }
 
-    // Create new user
-    const user = await User.create({ email, password });
+    // Hash password
+    const bcrypt = require("bcryptjs");
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    // Create new user with hashed password
+    const user = await User.create({ email, password: hashedPassword });
 
     // Generate token
     const token = generateToken(user.id);
@@ -46,8 +51,9 @@ exports.login = async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    // Validate password
-    const isValidPassword = await user.validPassword(password);
+    // Validate password using bcrypt
+    const bcrypt = require("bcryptjs");
+    const isValidPassword = await bcrypt.compare(password, user.password);
     if (!isValidPassword) {
       return res.status(400).json({ message: "Invalid credentials" });
     }
